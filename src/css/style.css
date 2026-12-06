@@ -841,30 +841,45 @@ img {
 .project-overlay {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   background: rgba(5, 10, 20, 0.65);
   opacity: 0;
   transition: opacity 0.25s;
 }
-.project-overlay > span {
+
+.project-overlay > a {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  justify-content: center;
+  gap: 8px;
   padding: 11px 15px;
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 7px;
   background: rgba(12, 18, 30, 0.7);
-  font-size: 11px;
+  font-size: 12px;
   color: #fff;
+  text-decoration: none;
   transform: translateY(8px);
-  transition: transform 0.25s;
+  transition:
+    transform 0.25s,
+    background 0.25s;
 }
+
 .project-card:hover .project-overlay {
   opacity: 1;
 }
-.project-card:hover .project-overlay > span {
+
+.project-card:hover .project-overlay > a {
   transform: translateY(0);
+}
+
+/* Icon styling */
+.project-overlay a i {
+  font-size: 14px;
+  line-height: 1;
 }
 .project-details {
   padding: 22px;
